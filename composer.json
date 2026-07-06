@@ -1,0 +1,28 @@
+{
+    "name": "apptechx/business-os",
+    "description": "Apptechx Business OS — PHP 8.3 SaaS Platform",
+    "type": "project",
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {},
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Modules\\": "modules/",
+            "Database\\": "database/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {},
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

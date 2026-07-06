@@ -8,3 +8,4 @@ storage/uploads/*
 !storage/cache/.gitkeep
 !storage/sessions/.gitkeep
 !storage/uploads/.gitkeep
+composer.phar

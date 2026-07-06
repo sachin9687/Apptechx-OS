@@ -77,10 +77,11 @@ if ($mysql) {
 }
 
 // ── Session Init with DB Handler ──────────────────────────────────────────────
-if (PHP_SESSION_STATUS === PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE) {
     if (Container::get('db')) {
         $handler = new App\Helpers\DatabaseSessionHandler(Container::get('db'));
         session_set_save_handler($handler, true);
     }
     session_start();
 }
+

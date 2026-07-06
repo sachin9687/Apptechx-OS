@@ -94,3 +94,11 @@ Router::get('/admin/dashboard', [\App\Controllers\Admin\AdminDashboardController
 Router::get('/editor', [\App\Controllers\Tenant\EditorController::class, 'index']);
 Router::post('/editor/save', [\App\Controllers\Tenant\EditorController::class, 'save']);
 Router::post('/editor/generate', [\App\Controllers\Tenant\EditorController::class, 'generate']);
+Router::post('/editor/render', [\App\Controllers\Tenant\EditorController::class, 'render']);
+Router::post('/editor/properties', [\App\Controllers\Tenant\EditorController::class, 'properties']);
+Router::post('/editor/theme', [\App\Controllers\Tenant\EditorController::class, 'theme']);
+Router::post('/editor/history', [\App\Controllers\Tenant\EditorController::class, 'history']);
+Router::post('/editor/history/restore', [\App\Controllers\Tenant\EditorController::class, 'restore']);
+Router::post('/editor/library', [\App\Controllers\Tenant\EditorController::class, 'library']);
+Router::post('/editor/library/favorite', [\App\Controllers\Tenant\EditorController::class, 'favorite']);
+Router::post('/editor/library/recent', [\App\Controllers\Tenant\EditorController::class, 'recent']);

@@ -197,7 +197,7 @@ class AuthService
         }
 
         // Destroy session data
-        if (PHP_SESSION_STATUS !== PHP_SESSION_NONE) {
+        if (session_status() !== PHP_SESSION_NONE) {
             session_destroy();
         }
     }
@@ -351,3 +351,4 @@ class AuthService
         );
     }
 }
+

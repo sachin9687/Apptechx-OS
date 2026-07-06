@@ -26,7 +26,7 @@ if (!function_exists('session')) {
      */
     function session(?string $key = null, mixed $value = null): mixed
     {
-        if (PHP_SESSION_STATUS === PHP_SESSION_NONE) {
+        if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
@@ -129,17 +129,28 @@ if (!function_exists('csrf_field')) {
 
 if (!function_exists('render_theme')) {
     /**
-     * Render layout utilizing ThemeEngine.
+     * Render layout utilizing the SOLID BuilderEngine.
      *
      * @param int|array $page Input Page ID or raw layout array
      */
     function render_theme(int|array $page): void
     {
-        $engine = new \App\Services\ThemeEngine();
+        $engine = new \App\Engine\BuilderEngine();
         if (is_array($page)) {
-            $engine->renderFromLayout($page);
+            $engine->render($page);
         } else {
-            $engine->renderPage($page);
+            // In a real database call, we'd render from page ID
+            // Here, we just retrieve from database or fall back to default
+            try {
+                $engine->renderPage((int)$page);
+            } catch (\Exception $e) {
+                // If it fails, fallback to rendering the session cached array
+                $layout = session('editor_layout');
+                if (is_array($layout)) {
+                    $engine->render($layout);
+                }
+            }
         }
     }
 }
+
